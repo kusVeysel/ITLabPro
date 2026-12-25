@@ -1,0 +1,27 @@
+﻿
+@{
+    Layout = null;
+}
+@model List<ITLab.DAL.DB.Product>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    @foreach (var item in Model)
+    {
+        <table>
+            <tr>
+                <td>@item.ID</td>
+                <td>@item.ProductName</td>
+                <td>@item.ProductCode</td>
+                <td>@item.OfferDetail</td>
+                <td>@item.OfferDetail</td>
+            </tr>
+        </table>
+    }
+</body>
+</html>

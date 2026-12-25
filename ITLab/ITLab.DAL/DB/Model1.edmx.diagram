@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="356ac6ec299f4bd19b08604490e309dd" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="ITLabDBModel.Admin" Width="1.5" PointX="7.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.Customer" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.CustomerEmp" Width="1.5" PointX="3" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.CustomerTechnician" Width="1.5" PointX="3" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.LogTable" Width="1.5" PointX="8" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.LogType" Width="1.5" PointX="5.75" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.OfferDetail" Width="1.5" PointX="5.25" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.OfferStatus" Width="1.5" PointX="0.75" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.PriceOffer" Width="1.5" PointX="3" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.Product" Width="1.5" PointX="3" PointY="24.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.ProductCategory" Width="1.5" PointX="0.75" PointY="25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.Technician" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.Technician_Talent" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.TechTalent" Width="1.5" PointX="0.75" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.TechTitle" Width="1.5" PointX="1.5" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.Ticket" Width="1.5" PointX="5.25" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.TicketCategory" Width="1.5" PointX="3" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ITLabDBModel.TicketStatus" Width="1.5" PointX="3" PointY="21.125" IsExpanded="true" />
+        <AssociationConnector Association="ITLabDBModel.FK_CustomerEmp_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_CustomerTechnician_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_PriceOffer_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Ticket_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Ticket_CustomerEmp" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_CustomerTechnician_Technician" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_LogTable_LogType" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_OfferDetail_PriceOffer" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_OfferDetail_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_PriceOffer_OfferStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Product_ProductCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Technician_Talent_Technician" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Technician_TechTitle" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Technician_Talent_TechTalent" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Ticket_TicketCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="ITLabDBModel.FK_Ticket_TicketStatus" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

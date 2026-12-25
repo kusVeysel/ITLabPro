@@ -1,0 +1,15 @@
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\ITLab.BLL.dll.config
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\ITLab.BLL.dll
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\ITLab.BLL.pdb
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\EntityFramework.dll
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\ITLab.DAL.dll
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\ITLab.DAL.pdb
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\ITLab.DAL.dll.config
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\EntityFramework.xml
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\obj\Debug\ITLab.BLL.csproj.AssemblyReference.cache
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\obj\Debug\ITLab.BLL.csproj.CoreCompileInputs.cache
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\obj\Debug\ITLab.BLL.csproj.Up2Date
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\obj\Debug\ITLab.BLL.dll
+C:\Users\veysel\Desktop\ITLabPro\ITLab\ITLab.BLL\obj\Debug\ITLab.BLL.pdb

@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ITLabDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Admin">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="150" />
+    <Property Name="Password" Type="nvarchar" MaxLength="10" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CompanyName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="150" />
+    <Property Name="Password" Type="nvarchar" MaxLength="10" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="RegisterDate" Type="date" />
+    <Property Name="Address" Type="nvarchar(max)" />
+    <Property Name="AuthPerson" Type="nvarchar" MaxLength="100" />
+    <Property Name="TaxNumber" Type="nvarchar" MaxLength="25" />
+    <Property Name="TaxOffice" Type="nvarchar" MaxLength="25" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="CustomerEmp">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerID" Type="int" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="20" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar(max)" />
+    <Property Name="Password" Type="nvarchar" MaxLength="10" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="CustomerTechnician">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerID" Type="int" />
+    <Property Name="TechnicianID" Type="int" />
+  </EntityType>
+  <EntityType Name="LogTable">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TechnicianID" Type="int" />
+    <Property Name="LogTypeID" Type="int" />
+    <Property Name="Description" Type="nvarchar" MaxLength="100" />
+    <Property Name="LogTime" Type="datetime" />
+  </EntityType>
+  <EntityType Name="LogType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LogTypeName" Type="nvarchar" MaxLength="25" />
+  </EntityType>
+  <EntityType Name="OfferDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PriceOfferID" Type="int" />
+    <Property Name="ProductID" Type="int" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Price" Type="float" />
+  </EntityType>
+  <EntityType Name="OfferStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OfferStatusName" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="PriceOffer">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerID" Type="int" />
+    <Property Name="OfferStatusID" Type="int" />
+    <Property Name="StartDate" Type="datetime" />
+    <Property Name="EndDate" Type="datetime" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="TotalPrice" Type="float" />
+    <Property Name="TAX" Type="int" />
+    <Property Name="Discount" Type="int" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProductCategoryID" Type="int" />
+    <Property Name="ProductCode" Type="nvarchar" MaxLength="13" />
+    <Property Name="ProductName" Type="nvarchar(max)" />
+    <Property Name="SalePrice" Type="float" />
+    <Property Name="Stock" Type="int" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="ProductCategory">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CategoryName" Type="nvarchar" MaxLength="25" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="Technician">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TechTitleID" Type="int" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="20" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar(max)" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="RegisterDate" Type="date" />
+    <Property Name="IsVacation" Type="bit" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="Technician_Talent">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TechTalentID" Type="int" />
+    <Property Name="TechnicianID" Type="int" />
+  </EntityType>
+  <EntityType Name="TechTalent">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TalentName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="TechTitle">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TechTitleName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Ticket">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerID" Type="int" />
+    <Property Name="CustomerEmpID" Type="int" />
+    <Property Name="TicketCategoryID" Type="int" />
+    <Property Name="TechnicianID" Type="int" />
+    <Property Name="TicketStatusID" Type="int" />
+    <Property Name="TicketCode" Type="nvarchar" MaxLength="20" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="InsertDate" Type="datetime" />
+    <Property Name="EndDate" Type="datetime" />
+    <Property Name="QRURL" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="TicketCategory">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TicketCategoryName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="TicketStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TicketStatusName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK_CustomerEmp_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+    <End Role="CustomerEmp" Type="Self.CustomerEmp" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CustomerEmp">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CustomerTechnician_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+    <End Role="CustomerTechnician" Type="Self.CustomerTechnician" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CustomerTechnician">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CustomerTechnician_Technician">
+    <End Role="Technician" Type="Self.Technician" Multiplicity="0..1" />
+    <End Role="CustomerTechnician" Type="Self.CustomerTechnician" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Technician">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CustomerTechnician">
+        <PropertyRef Name="TechnicianID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LogTable_LogType">
+    <End Role="LogType" Type="Self.LogType" Multiplicity="0..1" />
+    <End Role="LogTable" Type="Self.LogTable" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LogType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LogTable">
+        <PropertyRef Name="LogTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OfferDetail_PriceOffer">
+    <End Role="PriceOffer" Type="Self.PriceOffer" Multiplicity="0..1" />
+    <End Role="OfferDetail" Type="Self.OfferDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PriceOffer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="OfferDetail">
+        <PropertyRef Name="PriceOfferID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OfferDetail_Product">
+    <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+    <End Role="OfferDetail" Type="Self.OfferDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="OfferDetail">
+        <PropertyRef Name="ProductID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PriceOffer_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+    <End Role="PriceOffer" Type="Self.PriceOffer" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PriceOffer">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PriceOffer_OfferStatus">
+    <End Role="OfferStatus" Type="Self.OfferStatus" Multiplicity="0..1" />
+    <End Role="PriceOffer" Type="Self.PriceOffer" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OfferStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PriceOffer">
+        <PropertyRef Name="OfferStatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Product_ProductCategory">
+    <End Role="ProductCategory" Type="Self.ProductCategory" Multiplicity="0..1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductCategory">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ProductCategoryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Technician_Talent_Technician">
+    <End Role="Technician" Type="Self.Technician" Multiplicity="0..1" />
+    <End Role="Technician_Talent" Type="Self.Technician_Talent" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Technician">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Technician_Talent">
+        <PropertyRef Name="TechnicianID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Technician_Talent_TechTalent">
+    <End Role="TechTalent" Type="Self.TechTalent" Multiplicity="0..1" />
+    <End Role="Technician_Talent" Type="Self.Technician_Talent" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TechTalent">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Technician_Talent">
+        <PropertyRef Name="TechTalentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Technician_TechTitle">
+    <End Role="TechTitle" Type="Self.TechTitle" Multiplicity="0..1" />
+    <End Role="Technician" Type="Self.Technician" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TechTitle">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Technician">
+        <PropertyRef Name="TechTitleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_CustomerEmp">
+    <End Role="CustomerEmp" Type="Self.CustomerEmp" Multiplicity="0..1" />
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CustomerEmp">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="CustomerEmpID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_TicketCategory">
+    <End Role="TicketCategory" Type="Self.TicketCategory" Multiplicity="0..1" />
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TicketCategory">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="TicketCategoryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_TicketStatus">
+    <End Role="TicketStatus" Type="Self.TicketStatus" Multiplicity="0..1" />
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TicketStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="TicketStatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ITLabDBModelStoreContainer">
+    <EntitySet Name="Admin" EntityType="Self.Admin" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CustomerEmp" EntityType="Self.CustomerEmp" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CustomerTechnician" EntityType="Self.CustomerTechnician" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LogTable" EntityType="Self.LogTable" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LogType" EntityType="Self.LogType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OfferDetail" EntityType="Self.OfferDetail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OfferStatus" EntityType="Self.OfferStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PriceOffer" EntityType="Self.PriceOffer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductCategory" EntityType="Self.ProductCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Technician" EntityType="Self.Technician" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Technician_Talent" EntityType="Self.Technician_Talent" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TechTalent" EntityType="Self.TechTalent" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TechTitle" EntityType="Self.TechTitle" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Ticket" EntityType="Self.Ticket" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TicketCategory" EntityType="Self.TicketCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TicketStatus" EntityType="Self.TicketStatus" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_CustomerEmp_Customer" Association="Self.FK_CustomerEmp_Customer">
+      <End Role="Customer" EntitySet="Customer" />
+      <End Role="CustomerEmp" EntitySet="CustomerEmp" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CustomerTechnician_Customer" Association="Self.FK_CustomerTechnician_Customer">
+      <End Role="Customer" EntitySet="Customer" />
+      <End Role="CustomerTechnician" EntitySet="CustomerTechnician" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CustomerTechnician_Technician" Association="Self.FK_CustomerTechnician_Technician">
+      <End Role="Technician" EntitySet="Technician" />
+      <End Role="CustomerTechnician" EntitySet="CustomerTechnician" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LogTable_LogType" Association="Self.FK_LogTable_LogType">
+      <End Role="LogType" EntitySet="LogType" />
+      <End Role="LogTable" EntitySet="LogTable" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OfferDetail_PriceOffer" Association="Self.FK_OfferDetail_PriceOffer">
+      <End Role="PriceOffer" EntitySet="PriceOffer" />
+      <End Role="OfferDetail" EntitySet="OfferDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OfferDetail_Product" Association="Self.FK_OfferDetail_Product">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="OfferDetail" EntitySet="OfferDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PriceOffer_Customer" Association="Self.FK_PriceOffer_Customer">
+      <End Role="Customer" EntitySet="Customer" />
+      <End Role="PriceOffer" EntitySet="PriceOffer" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PriceOffer_OfferStatus" Association="Self.FK_PriceOffer_OfferStatus">
+      <End Role="OfferStatus" EntitySet="OfferStatus" />
+      <End Role="PriceOffer" EntitySet="PriceOffer" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Product_ProductCategory" Association="Self.FK_Product_ProductCategory">
+      <End Role="ProductCategory" EntitySet="ProductCategory" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Technician_Talent_Technician" Association="Self.FK_Technician_Talent_Technician">
+      <End Role="Technician" EntitySet="Technician" />
+      <End Role="Technician_Talent" EntitySet="Technician_Talent" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Technician_Talent_TechTalent" Association="Self.FK_Technician_Talent_TechTalent">
+      <End Role="TechTalent" EntitySet="TechTalent" />
+      <End Role="Technician_Talent" EntitySet="Technician_Talent" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Technician_TechTitle" Association="Self.FK_Technician_TechTitle">
+      <End Role="TechTitle" EntitySet="TechTitle" />
+      <End Role="Technician" EntitySet="Technician" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_Customer" Association="Self.FK_Ticket_Customer">
+      <End Role="Customer" EntitySet="Customer" />
+      <End Role="Ticket" EntitySet="Ticket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_CustomerEmp" Association="Self.FK_Ticket_CustomerEmp">
+      <End Role="CustomerEmp" EntitySet="CustomerEmp" />
+      <End Role="Ticket" EntitySet="Ticket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_TicketCategory" Association="Self.FK_Ticket_TicketCategory">
+      <End Role="TicketCategory" EntitySet="TicketCategory" />
+      <End Role="Ticket" EntitySet="Ticket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_TicketStatus" Association="Self.FK_Ticket_TicketStatus">
+      <End Role="TicketStatus" EntitySet="TicketStatus" />
+      <End Role="Ticket" EntitySet="Ticket" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

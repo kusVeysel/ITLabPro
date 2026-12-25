@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ITLab.BLL/ITLab.BLL.csproj" Id="9e724128-826a-4a37-b4f9-ef496f6c352f" />
+  <Project Path="ITLab.DAL/ITLab.DAL.csproj" Id="d2cda1cc-2025-4bd0-80f6-276471e81cac" />
+  <Project Path="ITLab.UIAdmin/ITLab.UIAdmin.csproj" Id="14b8068c-c45e-4f19-85ad-928cbdfb0b54" />
+</Solution>
